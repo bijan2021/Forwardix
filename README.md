@@ -6,9 +6,9 @@
 
 | خانه و آخرین واریزها | تاریخچه و خلاصهٔ روزانه |
 | :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="صفحهٔ خانه و کارت‌های آخرین واریزها" width="270"> | <img src="docs/screenshots/history.png" alt="صفحهٔ تاریخچه و خلاصهٔ روزانهٔ واریزها" width="270"> |
+| <img src="docs/screenshots/demo-home.png" alt="صفحهٔ خانه و کارت‌های آخرین واریزها" width="270"> | <img src="docs/screenshots/demo-history.png" alt="صفحهٔ تاریخچه و خلاصهٔ روزانهٔ واریزها" width="270"> |
 | **تنظیمات** | **اتصال به بله** |
-| <img src="docs/screenshots/settings.png" alt="صفحهٔ تنظیمات ارسال، سرشماره و حساب‌ها" width="270"> | <img src="docs/screenshots/bale-connection.png" alt="فرم پیش‌نمایش اتصال به بازوی بله" width="270"> |
+| <img src="docs/screenshots/demo-settings.png" alt="صفحهٔ تنظیمات ارسال، سرشماره و حساب‌ها" width="270"> | <img src="docs/screenshots/demo-bale-connection.png" alt="فرم پیش‌نمایش اتصال به بازوی بله" width="270"> |
 
 ## گیت
 

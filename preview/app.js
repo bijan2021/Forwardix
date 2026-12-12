@@ -1,13 +1,13 @@
 const { fa, ascii, normalizeSender, parse, format, target, money, defaultTemplate } = Forwardix;
 const $ = id => document.getElementById(id);
 const samples = {
-  account: 'واریز پل۱۲۳٬۴۵۰٬۰۰۰\nمانده۷۰۰٬۰۱۰٬۰۰۳\n۰۵۰۹۰۴-۱۴:۴۳\n۱۰۰۰۰۰۴۳۲۱\nbki. ir',
-  paya: 'واریز پایا ۳۲۱٬۰۰۰٬۰۰۰\nمانده۷٬۶۵۴٬۳۲۱٬۲۳۴\n۰۵۰۹۰۴-۱۹:۲۲\n۱۰۰۰۰۰۶۷۸۹\nbki. ir',
-  card: 'واريز۵۴٬۳۲۰٬۰۰۰\nمانده۶۵۴٬۳۲۱٬۰۰۳\n۰۵۰۹۰۴-۱۵:۲۱\nکارت۲۴۶۸*\nbki. ir',
-  resalat: '۱۰.۱۲۳۴۵۶۷.۱\n+۹۸٬۷۶۵٬۴۰۰\n۰۹/۰۴_۰۴:۱۴\nمانده: ۴٬۳۲۱٬۰۹۸٬۷۶۴',
+  account: 'واریز پل۱۲۳٬۴۵۰٬۰۰۰\nمانده۷۰۰٬۰۱۰٬۰۰۳\n۰۵۰۹۰۴-۱۴:۴۳\n۹۰۰۰۰۰۰۰۰۱\nbki. ir',
+  paya: 'واریز پایا ۳۲۱٬۰۰۰٬۰۰۰\nمانده۷٬۶۵۴٬۳۲۱٬۲۳۴\n۰۵۰۹۰۴-۱۹:۲۲\n۹۰۰۰۰۰۰۰۰۲\nbki. ir',
+  card: 'واريز۵۴٬۳۲۰٬۰۰۰\nمانده۶۵۴٬۳۲۱٬۰۰۳\n۰۵۰۹۰۴-۱۵:۲۱\nکارت۰۰۰۷*\nbki. ir',
+  resalat: '۹۹.۰۰۰۰۰۰۱.۱\n+۹۸٬۷۶۵٬۴۰۰\n۰۹/۰۴_۰۴:۱۴\nمانده: ۴٬۳۲۱٬۰۹۸٬۷۶۴',
   otp: 'بانک کشاورزی\nرمز پویا: ۴۸۱۱۲۷',
 };
-samples.unknown = samples.card.replace('۲۴۶۸', '۹۱۳۸');
+samples.unknown = samples.card.replace('۰۰۰۷', '۰۰۰۸');
 const paths = {
   send:'<path d="M22 2 9 15M22 2l-5 20-5-9-9-5Z"/>', signal:'<path d="M3 19h2m2 0v-4m4 4v-7m4 7V8m4 0h3v11h-3z"/>',
   settings:'<path d="M4 7h16M4 17h16M9 4v6m6 4v6"/>', home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
@@ -23,8 +23,8 @@ function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
 const defaults = { sample:'account', sms:samples.account, balance:false, delayed:false, paused:false, receiving:true, sender:'', sampleSender:'', unit:'rial',
-  bankName:'کشاورزی', bankColor:'', accountColor:'', accountId:'۱۰۰۰۰۰۴۳۲۱', cardId:'۲۴۶۸',
-  accountAlias:'حساب نمونهٔ الف', cardAlias:'کارت نمونهٔ ب', group:'گروه آزمایشی واریزها',
+  bankName:'بانک نمونه', bankColor:'', accountColor:'', accountId:'۹۰۰۰۰۰۰۰۰۱', cardId:'۰۰۰۷',
+  accountAlias:'حساب آزمایشی ۰۱', cardAlias:'کارت آزمایشی ۰۱', group:'گروه نمونهٔ ۰۱',
   accountGroup:'', template:defaultTemplate, accent:'lime', feedback:'', notes:[], chatId:'' };
 const state = { ...defaults, ...load('forwardix-preview', {}) };
 let screen = 'home';
