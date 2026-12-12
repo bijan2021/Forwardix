@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+[ "$(git branch --show-current)" = main ] || exit 0
+[ "$(git remote get-url --push origin 2>/dev/null)" = https://github.com/bijan2021/Forwardix.git ] || exit 0
+
+if ! git push --set-upstream origin main; then
+    printf '%s\n' 'Forwardix: automatic push failed. The commit is local; retry with git push origin main.' >&2
+    exit 1
+fi

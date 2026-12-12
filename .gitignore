@@ -1,0 +1,11 @@
+.build-tools/
+release/
+android/.gradle/
+android/local.properties
+android/**/build/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.apk

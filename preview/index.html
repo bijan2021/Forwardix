@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6ef">
+  <title>Forwardix | پیش‌نمایش برنامه</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner"><a class="brand" href="./"><span class="mark" data-icon="send"></span><b dir="ltr">Forwardix</b></a><span class="local"><i></i> پیش‌نمایش محلی</span></div>
+  </header>
+  <main class="wrap">
+    <div class="intro"><div><h1>پیش‌نمایش فورواردیکس</h1><p>ظاهر برنامهٔ اندروید و پیام‌های واریز در گروه بله را امتحان کنید.</p></div><button class="quiet" id="export" type="button"><span data-icon="download"></span> دریافت تغییرات</button></div>
+    <div class="workspace">
+      <section class="stage" aria-label="نمای گوشی">
+        <div class="stage-head"><span><i></i> نمای اندروید</span><span>دادهٔ آزمایشی</span></div>
+        <div class="phone">
+          <div class="status-bar"><span>۱۴:۴۳</span><span class="camera"></span><span data-icon="signal"></span></div>
+          <div class="app-head">
+            <div class="app-brand"><span class="mark small" data-icon="send"></span><b dir="ltr">Forwardix</b></div>
+            <div class="toolbar-actions" role="group" aria-label="کنترل ارسال و دریافت">
+              <button type="button" class="icon-button toggle-icon" id="send-toggle" aria-label="ارسال خودکار" aria-pressed="true" data-icon="send"></button>
+              <button type="button" class="icon-button toggle-icon" id="sms-toggle" aria-label="دریافت پیامک" aria-pressed="true" data-icon="chat"></button>
+            </div>
+          </div>
+          <div class="phone-body" id="phone-body"></div>
+          <nav class="phone-nav" aria-label="صفحه‌های برنامه">
+            <button type="button" data-screen="home" aria-selected="true"><span data-icon="home"></span>خانه</button>
+            <button type="button" data-screen="history" aria-selected="false"><span data-icon="history"></span>تاریخچه</button>
+            <button type="button" data-screen="settings" aria-selected="false"><span data-icon="settings"></span>تنظیمات</button>
+          </nav>
+          <div class="gesture"></div>
+        </div>
+      </section>
+      <section class="editor" aria-label="تنظیمات پیش‌نمایش">
+        <div class="editor-head"><h2>تنظیم پیش‌نمایش</h2><p>تغییرات این پنل در مرورگر ذخیره می‌شوند.</p></div>
+        <div class="tabbar" role="group" aria-label="بخش‌های ویرایش">
+          <button type="button" data-tab="message" aria-pressed="true">پیام بله</button>
+          <button type="button" data-tab="rules" aria-pressed="false">قواعد و حساب‌ها</button>
+          <button type="button" data-tab="connection" aria-pressed="false">اتصال بله</button>
+          <button type="button" data-tab="design" aria-pressed="false">ظاهر و بازخورد</button>
+        </div>
+        <div class="editor-body">
+          <div id="message">
+            <label for="sample">نمونهٔ پیامک</label>
+            <select id="sample">
+              <option value="account">واریز پل به حساب</option><option value="paya">واریز پایا به حساب</option><option value="card">واریز به کارت</option>
+              <option value="resalat">واریز به حساب بانک رسالت</option>
+              <option value="unknown">واریز به کارت ثبت‌نشده</option><option value="otp">پیامک رمز</option><option value="custom">پیامک دلخواه</option>
+            </select>
+            <textarea id="sms" rows="5" aria-label="متن پیامک نمونه" spellcheck="false"></textarea>
+            <label for="sample-sender">فرستندهٔ پیامک نمونه</label>
+            <input id="sample-sender" inputmode="tel" placeholder="خالی بماند تا از سرشمارهٔ ثبت‌شده استفاده شود">
+            <div class="checks"><label><input type="checkbox" id="balance"> نمایش مانده</label><label><input type="checkbox" id="delayed"> ارسال با تأخیر</label></div>
+            <div class="output-head"><div><span class="bale" data-icon="chat"></span><b>پیام گروه بله</b></div><button type="button" class="quiet compact" id="copy">کپی متن</button></div>
+            <pre id="output" aria-live="polite"></pre>
+            <p class="destination" id="destination"></p>
+          </div>
+          <div id="rules" hidden>
+            <label for="bank-name">نام بانک</label><input id="bank-name" placeholder="مثلاً رسالت">
+            <label for="sender">سرشمارهٔ پیامک</label><input id="sender" inputmode="tel" placeholder="سرشماره را وارد کنید">
+            <p class="hint">شمارهٔ کامل موبایل با ‎+۹۸، ۰۰۹۸ و صفر اول یکسان شناخته می‌شود. سرشمارهٔ کوتاه را همان‌طور که دریافت می‌کنید وارد کنید.</p>
+            <label for="unit">واحد مبلغ این سرشماره</label><select id="unit"><option value="rial">ریال</option><option value="toman">تومان</option></select>
+            <label for="bank-color">نشان رنگی بانک در بله</label>
+            <select id="bank-color" data-color-picker><option value="">بدون نشان</option></select>
+            <label for="account-id">شمارهٔ حساب</label><input id="account-id" inputmode="decimal" placeholder="اختیاری">
+            <label for="account-alias">نام حساب</label><input id="account-alias" placeholder="اختیاری">
+            <label for="card-id">شمارهٔ کارت</label><input id="card-id" inputmode="numeric" maxlength="4" placeholder="چهار رقم آخر کارت">
+            <label for="card-alias">نام کارت</label><input id="card-alias" placeholder="مثلاً کارت مویرگی">
+            <label for="account-color">نشان مشترک حساب و کارت در بله</label>
+            <select id="account-color" data-color-picker><option value="">رنگ بانک</option><option value="none">بدون نشان</option></select>
+            <label for="group">گروه پیش‌فرض</label><input id="group">
+            <label for="account-group">گروه اختصاصی حساب و کارت نمونه</label><input id="account-group" placeholder="اختیاری">
+            <label for="template">قالب پیام</label><textarea id="template" rows="8" spellcheck="false"></textarea>
+            <button type="button" class="quiet compact" id="reset-template">قالب پیش‌فرض</button>
+          </div>
+          <div id="connection" hidden>
+            <div class="integration"><span class="bale" data-icon="chat"></span><div><h3>بات بله</h3><p class="hint" id="connection-summary"></p></div></div>
+            <button type="button" class="quiet" data-connect>باز کردن تنظیمات اتصال</button>
+          </div>
+          <div id="design" hidden>
+            <label for="accent">رنگ نشان و مبلغ‌ها</label><select id="accent"><option value="lime">پسته‌ای</option><option value="blue">آبی</option><option value="gold">کهربایی</option></select>
+            <label for="feedback">یادداشت تغییرات</label><textarea id="feedback" rows="5" placeholder="مثلاً مبلغ واریز در تاریخچه درشت‌تر شود."></textarea>
+            <button type="button" class="quiet" id="save-note">ثبت یادداشت</button><ul id="notes"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="bale-dialog" aria-labelledby="bale-title">
+    <div class="dialog-head"><div><h2 id="bale-title">اتصال به بات بله</h2><p>در این پیش‌نمایش از توکن ساختگی استفاده کنید.</p></div><form method="dialog"><button class="quiet compact" type="submit">بستن</button></form></div>
+    <form id="bale-form">
+      <label for="bot-token">توکن بات</label>
+      <input id="bot-token" type="password" autocomplete="off" placeholder="توکن آزمایشی" required>
+      <label for="chat-id">شناسهٔ گروه بله</label>
+      <input id="chat-id" inputmode="numeric" dir="ltr" placeholder="−۱۰۰۱۲۳۴۵۶" required>
+      <p class="hint">ابتدا بات را به گروه مقصد اضافه کنید.</p>
+      <div class="template-actions"><button class="primary" type="submit">ذخیرهٔ اتصال آزمایشی</button><button class="quiet" type="button" id="test-send" disabled>ارسال پیام آزمایشی</button></div>
+      <p id="bale-status" role="status"></p>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
