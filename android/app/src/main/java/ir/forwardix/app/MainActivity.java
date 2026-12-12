@@ -349,7 +349,7 @@ public final class MainActivity extends Activity {
         String accountKey = existing.startsWith("حساب ") ? existing : linked;
         String cardKey = existing.startsWith("کارت ") ? existing : linked;
         LinearLayout form = editorForm();
-        EditText label = labeled(form, "نام حساب", saved[0], "مثلاً کارت مویرگی");
+        EditText label = labeled(form, "نام حساب", saved[0], "مثلاً حساب نمونهٔ الف");
         EditText account = labeled(form, "شمارهٔ حساب", accountKey.startsWith("حساب ") ? accountKey.substring(5) : "", "اختیاری");
         EditText card = labeled(form, "شمارهٔ کارت", cardKey.startsWith("کارت ") ? cardKey.substring(5) : "", "۴ رقم آخر کارت");
         EditText group = labeled(form, "شناسهٔ گفت‌وگوی اختصاصی بله", saved[1], "اختیاری");

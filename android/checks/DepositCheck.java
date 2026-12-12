@@ -8,8 +8,8 @@ public final class DepositCheck {
         require(card != null && card.amount().equals("۵٬۴۳۲٬۰۰۰"), "card amount");
         require(card.balance().equals("۶۵٬۴۳۲٬۱۰۰٫۳"), "exact balance");
         require(card.format(null, Deposit.TEMPLATE, false, false).contains("کارت ۲۴۶۸*"), "unregistered card");
-        String formatted = card.format("کشاورزی 4321 مویرگی", Deposit.TEMPLATE, true, true);
-        require(formatted.contains("به کشاورزی ۴۳۲۱ مویرگی") && !formatted.contains("۲۴۶۸"), "card alias replaces identifier");
+        String formatted = card.format("کارت نمونهٔ 2", Deposit.TEMPLATE, true, true);
+        require(formatted.contains("به کارت نمونهٔ ۲") && !formatted.contains("۲۴۶۸"), "card alias replaces identifier");
         require(formatted.contains("۱۴۰۵/۰۹/۰۴"), "year-first Persian date");
         require(Deposit.withMarker(formatted, "", "blue").split("\n")[0].endsWith("🔵"), "bank marker beside the date");
         require(Deposit.withMarker(formatted, "green", "blue").split("\n")[0].endsWith("🟢"), "account marker takes priority");

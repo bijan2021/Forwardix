@@ -22,8 +22,8 @@ test('formats a masked card deposit and preserves exact rial balance', () => {
   assert.equal(tx.date, '۱۴۰۵/۰۹/۰۴');
   assert.match(format(tx, { aliases: {}, balance: false }), /به کارت ۲۴۶۸\*/u);
   assert.doesNotMatch(format(tx, { aliases: {}, balance: false }), /مانده/u);
-  assert.match(format(tx, { aliases: { 'card:2468': 'کارت مویرگی' }, balance: true }), /به کارت مویرگی/u);
-  assert.doesNotMatch(format(tx, { aliases: { 'card:2468': 'کارت مویرگی' } }), /۲۴۶۸/u);
+  assert.match(format(tx, { aliases: { 'card:2468': 'کارت نمونهٔ ب' }, balance: true }), /به کارت نمونهٔ ب/u);
+  assert.doesNotMatch(format(tx, { aliases: { 'card:2468': 'کارت نمونهٔ ب' } }), /۲۴۶۸/u);
 });
 
 test('detects only positive Resalat deposits and uses the receipt year', () => {

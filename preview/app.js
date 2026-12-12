@@ -24,7 +24,7 @@ function load(key, fallback) {
 }
 const defaults = { sample:'account', sms:samples.account, balance:false, delayed:false, paused:false, receiving:true, sender:'', sampleSender:'', unit:'rial',
   bankName:'کشاورزی', bankColor:'', accountColor:'', accountId:'۱۰۰۰۰۰۴۳۲۱', cardId:'۲۴۶۸',
-  accountAlias:'کشاورزی ۴۳۲۱ مویرگی', cardAlias:'کارت مویرگی', group:'واریزهای مویرگی',
+  accountAlias:'حساب نمونهٔ الف', cardAlias:'کارت نمونهٔ ب', group:'گروه آزمایشی واریزها',
   accountGroup:'', template:defaultTemplate, accent:'lime', feedback:'', notes:[], chatId:'' };
 const state = { ...defaults, ...load('forwardix-preview', {}) };
 let screen = 'home';
